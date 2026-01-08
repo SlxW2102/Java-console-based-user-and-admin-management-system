@@ -1,0 +1,315 @@
+import java.util.Scanner;
+
+
+public class adminSimulator {
+
+    public static void main(String[] args){
+        
+        Scanner sc = new Scanner(System.in);
+         
+        String passwort     = "";
+        String passwortCheck= "";
+        String vorName      = "";
+        String nachName     = "";
+        String email        = "";  
+        int    eingabe      = 0 ; 
+        int    versuche     = 3;
+
+        int adminVersuche = 3;
+        String adminPasswort = "Admin2026";
+        String adminPasswortEingabe = "";
+        boolean admin = false;
+        boolean leauftThree = true;
+
+        boolean leauftOne = true;
+
+        boolean leauftTwo = true;
+
+        System.out.println("Bitte registriere dich!");
+        
+        while (leauftOne) {
+
+            System.out.println("Vorname : ");
+            vorName  = sc.nextLine();
+
+            System.out.println("Nachname : ");
+            nachName = sc.nextLine();
+
+            do {
+                System.out.println("E-mail : ");
+                email = sc.nextLine();
+            }while(!checkEmail(email));
+
+            do{
+                System.out.println("Passwort : ");
+                passwort = sc.next();
+            }while (!checkPasswort(passwort));
+            
+            do {
+                System.out.println("Passwort wiederholen");
+                passwortCheck = sc.next();
+
+            } while (!checkPasswortAgain(passwortCheck , passwort));
+
+            
+                System.out.println("Bist du Admin?");
+                System.out.println("(1 Ja)");
+                System.out.println("(2 Nein)");
+                
+                int adminWahl = sc.nextInt();
+                sc.nextLine();
+                    
+                
+                
+                if (adminVersuche <= 0) {
+                    System.out.println("Leider ist der eingegebene Admin-Passwort falsch. Du wirst als normaler Benutzer registriert.");
+                    admin = false;
+                    break;
+                    
+                }
+
+                if (adminWahl == 1) {
+
+                    while (adminVersuche > 0) {
+                        
+                    
+
+                    System.out.println("Bitte gib das Admin Passwort ein");
+                    adminPasswortEingabe = sc.nextLine();
+
+                    if (adminPasswortEingabe.equals(adminPasswort)) {
+                        System.out.println("Hallo Admin");
+                        admin = true;
+                        break;
+                        
+                    }else{
+                        adminVersuche--;
+                        System.out.println("Falsch Verbleibende Versuche: " + adminVersuche);
+                    }
+                }
+                }
+                    
+                    
+                 if (adminVersuche <= 0) {
+
+                    System.out.println("Admin-Code zu oft falsch. Registrierung als normaler Benutzer.");
+                    admin = false;
+                    break;
+                    
+                }else if (adminWahl == 2) {
+
+                    System.out.println("Hallo Gast");
+                    admin = false;
+                    
+                    
+
+            }
+
+                System.out.println("Deine Daten");
+                System.out.println("Vorname : " + vorName);
+                System.out.println("Namename : " + nachName );
+                System.out.println("E-mail : " + email);
+                System.out.println("Passwort : " + passwort);
+
+                System.out.println("Daten speichern und registrieren" + "(1 = ja)");
+                System.out.println("Daten löschen und neu registrieren"  + "(2 = nein)");
+
+                eingabe = sc.nextInt();
+                sc.nextLine();
+
+                if (eingabe == 1) {
+
+                    System.out.println("Daten gespeichert");
+                    break;
+                
+                }else if (eingabe == 2) {
+
+                    System.out.println("Daten werden gelöscht, Registrierung startet neu");
+                    continue;
+  
+                }else{
+                    System.out.println("Ungültige Eingabe");
+                }
+                
+            
+        }
+        
+        System.out.println("Anmelden");
+
+        while (leauftTwo) {
+
+            if (versuche < 0) {
+
+                System.out.println("Konto gesperrt: Zu viele Fehlversuche.");
+                return;
+                    
+            }
+
+            System.out.println("E-mail : ");
+            String emailCheck = sc.nextLine();
+
+            System.out.println("Passwort : ");
+            String passwortCheckTwo = sc.nextLine();
+
+            if (emailCheck.equals(email) && passwortCheckTwo.equals(passwort)) {
+                System.out.println("Erfolgreich angemeldet!");
+                break;
+
+            }else{
+                System.out.println("Falsch: versuche übrig : " + versuche);
+                versuche--;
+
+            }
+            
+        }
+
+
+        boolean eingeloggt = true;
+
+        while (eingeloggt) {
+
+             MenuResult result = showMenu(sc, email, passwort, admin, vorName, nachName);
+
+             passwort = result.passwort;
+             int wahlOne = result.wahl;
+
+            if ((wahlOne == 3 && !admin ) || (wahlOne == 4 && admin)) {
+                System.out.println("Abgemeldet");
+                break;
+                
+            }
+            
+        }
+        
+    
+    }
+
+    public static boolean checkEmail( String email){
+
+        if (email.contains("@") && email.contains(".")) {
+            System.out.println("Okay");
+            return true;
+            
+        }else{
+            System.out.println("Das ist kein Email Adresse versuche es erneut");
+            return false;
+            
+        }
+
+
+    }
+    
+    public static boolean checkPasswort(String passwort){
+
+        if (passwort.length() < 8  || !passwort.contains("@") && !passwort.contains("!") && !passwort.contains("?") ) {
+            System.out.println("Passwort ist zu schwach");
+            System.out.println("Mindestens 8 Zeichen sowie ein Sonderzeichen (@, ! oder ?) erforderlich.");
+            return false;
+            
+        }else{
+            System.out.println("Okay");
+            return true;
+        }
+
+    }
+     
+    public static boolean checkPasswortAgain(String passwortCheck , String passwort){
+
+        if (!passwort.equals(passwortCheck) ) {
+            System.out.println("Bitte geben sie ihren passwort richtig an");
+            return false;   
+       
+        }else{
+            System.out.println("Okay");
+            return true;
+        }
+
+    }
+    
+    public static MenuResult showMenu(Scanner sc, String email, String passwort, boolean admin, String vorName, String nachName){
+        
+        System.out.println(admin);
+        
+            System.out.println("1) Eigene Daten anzeigen");
+            System.out.println("2) Passwort ändern");
+            
+            if (admin) {
+                System.out.println("3) Benutzer anzeigen");
+                System.out.println("4) Abmelden");
+                
+            }else{
+                System.out.println("3) Abmelden");
+            }
+
+            int wahl = sc.nextInt();
+            sc.nextLine();
+
+            if (wahl == 1) {
+
+                System.out.println("Name : " + vorName + "  " +  nachName);
+                System.out.println("Email " + email);
+                System.out.println("Passwort : " + passwort);
+                System.out.println("Ein Admin = " + admin );
+                
+            }else if (wahl == 2) {
+
+                boolean korrekt = false;
+
+                while (!korrekt) {
+
+                    System.out.println("Bitte gib dein altes Passwort ein");
+                    String oldPasswort = sc.nextLine().trim();
+
+                if (oldPasswort.equals(passwort)) {
+                    System.out.println("Gib dein neues Passwort ein");
+                    String newPasswort = sc.nextLine();
+                    
+                    System.out.println("Neues Passwort wiederholen:");
+                    String newPasswortCheck = sc.next();
+
+                    if (newPasswortCheck.equals(newPasswort)) {
+
+                        passwort = newPasswortCheck;
+                        System.out.println("Passwort wurde erfolgreich geändert");
+                        korrekt = true;
+                        
+                        
+                    }else{
+                        System.out.println("Passwörter stimmen nicht überein. Bitte erneut versuchen.");
+
+                    }
+                    
+                }else{
+                    System.out.println("Das alte Passwort ist falsch");
+
+                }
+            }
+        }else if (wahl == 3 && admin) {
+
+            System.out.println("=== BENUTZERLISTE ===");
+            System.out.println("1) Max Mustermann");
+            System.out.println("2) James Gosling");
+            System.out.println("3) Brendan Eich");
+            System.out.println("4) Bjarne Stroustrup");
+            System.out.println("5) Tim Berners-Lee"); 
+        }
+        
+        return new MenuResult(passwort, wahl);
+            
+                
+
+
+    }
+    }
+    class MenuResult {
+
+    String passwort;
+    int wahl;
+
+    MenuResult(String passwort, int wahl) {
+        this.passwort = passwort;
+        this.wahl = wahl;
+    }
+}
+
+
